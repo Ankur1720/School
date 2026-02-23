@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Swami Vivekanand School | Raigarh</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* --- RESET & BASIC STYLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #003366; /* Navy Blue */
+            --secondary-color: #f4c430; /* Gold */
+            --text-dark: #333;
+            --text-light: #fff;
+            --bg-light: #f4f4f4;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* --- HEADER & NAVBAR --- */
+        header {
+            background: var(--primary-color);
+            color: var(--text-light);
+            padding: 1rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            color: var(--secondary-color);
+        }
+
+        nav ul {
+            display: flex;
+            gap: 20px;
+        }
+
+        nav a {
+            color: var(--text-light);
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--secondary-color);
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 51, 102, 0.8), rgba(0, 51, 102, 0.6)), url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--text-light);
+            padding: 0 20px;
+            margin-top: 60px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--secondary-color);
+            color: var(--primary-color);
+            padding: 12px 30px;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: 0.3s;
+            border: 2px solid var(--secondary-color);
+        }
+
+        .btn:hover {
+            background: transparent;
+            color: var(--secondary-color);
+        }
+
+        /* --- SECTIONS GENERAL --- */
+        section {
+            padding: 80px 10%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .section-title .line {
+            width: 80px;
+            height: 4px;
+            background: var(--secondary-color);
+            margin: 0 auto;
+        }
+
+        /* --- ABOUT --- */
+        .about-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .about-img, .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .about-img img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* --- STATS --- */
+        .stats {
+            background: var(--primary-color);
+            color: var(--text-light);
+            display: flex;
+            justify-content: space-around;
+            text-align: center;
+            flex-wrap: wrap;
+            padding: 50px 10%;
+        }
+
+        .stat-item h3 {
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+        }
+
+        /* --- FACILITIES --- */
+        .facilities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .facility-card {
+            background: var(--bg-light);
+            padding: 30px;
+            text-align: center;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+
+        .facility-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .facility-card i {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        /* --- CONTACT --- */
+        .contact-section {
+            background: var(--bg-light);
+        }
+
+        .contact-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .contact-info, .contact-form {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .info-item i {
+            width: 40px;
+            height: 40px;
+            background: var(--primary-color);
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin-right: 15px;
+        }
+
+        form input, form textarea, form select {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-family: inherit;
+        }
+
+        form button {
+            width: 100%;
+            cursor: pointer;
+            border: none;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: #002244;
+            color: #ccc;
+            padding: 40px 10% 20px;
+            text-align: center;
+        }
+
+        .footer-content p {
+            margin-bottom: 10px;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            
+            nav ul {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 70px;
+                right: 0;
+                background: var(--primary-color);
+                width: 100%;
+                text-align: center;
+                padding: 20px 0;
+            }
+
+            nav ul.active { display: flex; }
+            
+            .menu-toggle { display: block; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="logo">
+            <i class="fas fa-graduation-cap"></i>
+            <span>SV School</span>
+        </div>
+        <div class="menu-toggle" id="mobile-menu">
+            <i class="fas fa-bars"></i>
+        </div>
+        <nav>
+            <ul id="nav-list">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#facilities">Facilities</a></li>
+                <li><a href="#academics">Academics</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+        <h1>Swami Vivekanand School</h1>
+        <p>Empowering the future leaders of Raigarh with Excellence in Education and Moral Values.</p>
+        <a href="#contact" class="btn">Enroll Now</a>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about">
+        <div class="section-title">
+            <h2>About Us</h2>
+            <div class="line"></div>
+        </div>
+        <div class="about-container">
+            <div class="about-img">
+                <!-- Placeholder Image for School Building -->
+                <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="School Building">
+            </div>
+            <div class="about-text">
+                <h3>Shaping Minds, Building Character</h3>
+                <p>Welcome to Swami Vivekanand School, Raigarh. We are committed to providing a holistic education that combines academic excellence with character building. Located in the heart of Raigarh, Chhattisgarh, our school strives to nurture young minds through innovative teaching methods and a supportive environment.</p>
+                <br>
+                <p>Our mission is to instill a love for learning and to empower students to become responsible citizens of tomorrow.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS STRIP -->
+    <div class="stats">
+        <div class="stat-item">
+            <h3>500+</h3>
+            <p>Students</p>
+        </div>
+        <div class="stat-item">
+            <h3>25+</h3>
+            <p>Teachers</p>
+        </div>
+        <div class="stat-item">
+            <h3>10+</h3>
+            <p>Years of Excellence</p>
+        </div>
+    </div>
+
+    <!-- FACILITIES -->
+    <section id="facilities">
+        <div class="section-title">
+            <h2>Our Facilities</h2>
+            <div class="line"></div>
+        </div>
+        <div class="facilities-grid">
+            <div class="facility-card">
+                <i class="fas fa-laptop-code"></i>
+                <h3>Smart Classrooms</h3>
+                <p>Equipped with interactive whiteboards and digital learning tools.</p>
+            </div>
+            <div class="facility-card">
+                <i class="fas fa-flask"></i>
+                <h3>Science Labs</h3>
+                <p>Well-equipped Physics, Chemistry, and Biology labs for practical learning.</p>
+            </div>
+            <div class="facility-card">
+                <i class="fas fa-book-reader"></i>
+                <h3>Library</h3>
+                <p>A vast collection of books, journals, and digital resources.</p>
+            </div>
+            <div class="facility-card">
+                <i class="fas fa-bus"></i>
+                <h3>Transport</h3>
+                <p>Safe and reliable school bus services covering major routes in Raigarh.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ACADEMICS -->
+    <section id="academics" style="background-color: #f9f9f9;">
+        <div class="section-title">
+            <h2>Academics</h2>
+            <div class="line"></div>
+        </div>
+        <div style="text-align: center; max-width: 800px; margin: 0 auto;">
+            <h3>Curriculum</h3>
+            <p>We follow the curriculum prescribed by the Chhattisgarh State Board (or CBSE as applicable). Our academic program focuses on conceptual clarity and application-based learning.</p>
+            <br>
+            <div class="facilities-grid">
+                <div class="
